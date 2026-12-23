@@ -1,0 +1,139 @@
+{
+  "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+  "orthogonality_error": {
+    "p_qk_max_err": 7.515372013600086e-08,
+    "p_vo_max_err": 5.8154403292931534e-08
+  },
+  "fp32_exactness": {
+    "tokens_identical": true,
+    "max_logit_diff": 9.34600830078125e-05,
+    "mean_logit_diff": 1.349584630361278e-05
+  },
+  "bf16_sweep": [
+    {
+      "keep_ratio": 1.0,
+      "k_active": 64,
+      "head_dim": 64,
+      "sparse_mem_ratio_16b": 1.0,
+      "sparsity_stats": {
+        "seq_len": 365.0,
+        "pruned_tokens": 0.0,
+        "hist_k_zero_frac": 0.0,
+        "hist_v_zero_frac": 0.0,
+        "buf_k_zero_frac": 2.2295947488584474e-07
+      },
+      "ratio_stats": {
+        "n_tokens": 801,
+        "mean_abs_log_rho": 0.020766153931617737,
+        "p95_abs_log_rho": 0.13460157811641693,
+        "p99_abs_log_rho": 0.2684233486652374,
+        "max_abs_log_rho": 0.4672889709472656,
+        "mean_rho": 0.9985303282737732,
+        "max_rho": 1.4650304317474365,
+        "min_rho": 0.6266990303993225,
+        "k3_kl": 0.0016267403261736035,
+        "clipped_frac_0.2": 0.02122347056865692
+      }
+    },
+    {
+      "keep_ratio": 0.75,
+      "k_active": 48,
+      "head_dim": 64,
+      "sparse_mem_ratio_16b": 1.140625,
+      "sparsity_stats": {
+        "seq_len": 365.0,
+        "pruned_tokens": 301.0,
+        "hist_k_zero_frac": 0.25,
+        "hist_v_zero_frac": 0.25,
+        "buf_k_zero_frac": 0.0
+      },
+      "ratio_stats": {
+        "n_tokens": 830,
+        "mean_abs_log_rho": 0.03650745749473572,
+        "p95_abs_log_rho": 0.18030358850955963,
+        "p99_abs_log_rho": 0.45936790108680725,
+        "max_abs_log_rho": 0.7240104675292969,
+        "mean_rho": 0.9975311756134033,
+        "max_rho": 2.0626890659332275,
+        "min_rho": 0.507274329662323,
+        "k3_kl": 0.004335078876465559,
+        "clipped_frac_0.2": 0.04578313231468201
+      }
+    },
+    {
+      "keep_ratio": 0.5,
+      "k_active": 32,
+      "head_dim": 64,
+      "sparse_mem_ratio_16b": 0.765625,
+      "sparsity_stats": {
+        "seq_len": 365.0,
+        "pruned_tokens": 301.0,
+        "hist_k_zero_frac": 0.5,
+        "hist_v_zero_frac": 0.5,
+        "buf_k_zero_frac": 0.0
+      },
+      "ratio_stats": {
+        "n_tokens": 829,
+        "mean_abs_log_rho": 0.0994587391614914,
+        "p95_abs_log_rho": 0.5141265988349915,
+        "p99_abs_log_rho": 1.4458975791931152,
+        "max_abs_log_rho": 2.1036605834960938,
+        "mean_rho": 0.9901086091995239,
+        "max_rho": 4.608184337615967,
+        "min_rho": 0.12200898677110672,
+        "k3_kl": 0.031141620129346848,
+        "clipped_frac_0.2": 0.14113390445709229
+      }
+    },
+    {
+      "keep_ratio": 0.375,
+      "k_active": 24,
+      "head_dim": 64,
+      "sparse_mem_ratio_16b": 0.578125,
+      "sparsity_stats": {
+        "seq_len": 365.0,
+        "pruned_tokens": 301.0,
+        "hist_k_zero_frac": 0.625,
+        "hist_v_zero_frac": 0.625,
+        "buf_k_zero_frac": 0.0
+      },
+      "ratio_stats": {
+        "n_tokens": 880,
+        "mean_abs_log_rho": 0.21327075362205505,
+        "p95_abs_log_rho": 1.0606783628463745,
+        "p99_abs_log_rho": 1.8371397256851196,
+        "max_abs_log_rho": 3.406156539916992,
+        "mean_rho": 0.9756311774253845,
+        "max_rho": 5.24585485458374,
+        "min_rho": 0.03316843882203102,
+        "k3_kl": 0.0808117613196373,
+        "clipped_frac_0.2": 0.2602272629737854
+      }
+    },
+    {
+      "keep_ratio": 0.25,
+      "k_active": 16,
+      "head_dim": 64,
+      "sparse_mem_ratio_16b": 0.390625,
+      "sparsity_stats": {
+        "seq_len": 365.0,
+        "pruned_tokens": 301.0,
+        "hist_k_zero_frac": 0.75,
+        "hist_v_zero_frac": 0.75,
+        "buf_k_zero_frac": 0.0
+      },
+      "ratio_stats": {
+        "n_tokens": 825,
+        "mean_abs_log_rho": 0.8078975081443787,
+        "p95_abs_log_rho": 3.357166051864624,
+        "p99_abs_log_rho": 10.28636360168457,
+        "max_abs_log_rho": 25.132421493530273,
+        "mean_rho": 0.9532219767570496,
+        "max_rho": 16.216136932373047,
+        "min_rho": 2.061153470123145e-09,
+        "k3_kl": 0.5620788931846619,
+        "clipped_frac_0.2": 0.48606061935424805
+      }
+    }
+  ]
+}
