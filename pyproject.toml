@@ -1,0 +1,23 @@
+[project]
+name = "swan-rlvr"
+version = "0.1.0"
+description = "SWAN Decompression-Free KV-Cache Compression inside Online RLVR Rollouts"
+requires-python = ">=3.11"
+dependencies = [
+    "accelerate",
+    "datasets",
+    "matplotlib",
+    "modal",
+    "numpy",
+    "peft",
+    "torch",
+    "transformers",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }

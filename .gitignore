@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+
+# Model weights, bases, and checkpoints
+*.pt
+*.pth
+*.safetensors
+ckpt_step_*/
+
+# Local dry-run artifacts
+outputs/*dryrun*/
+
+# OS / editor / env
+.env
+.DS_Store
