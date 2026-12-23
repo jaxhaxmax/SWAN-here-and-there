@@ -1,0 +1,87 @@
+{
+  "arm": "naive_swan",
+  "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+  "max_steps": 150,
+  "keep_ratio": 0.375,
+  "buffer_size": 64,
+  "lr": 1e-05,
+  "kl_beta": 0.01,
+  "tis_band": null,
+  "evals": [
+    {
+      "greedy_acc": 0.63,
+      "correct": 126,
+      "total": 200,
+      "boxed_rate": 0.875,
+      "mean_len": 299.305,
+      "clipped_frac": 0.05,
+      "step": 0
+    },
+    {
+      "greedy_acc": 0.68,
+      "correct": 136,
+      "total": 200,
+      "boxed_rate": 0.99,
+      "mean_len": 243.41,
+      "clipped_frac": 0.01,
+      "step": 50
+    },
+    {
+      "greedy_acc": 0.68,
+      "correct": 136,
+      "total": 200,
+      "boxed_rate": 1.0,
+      "mean_len": 242.32,
+      "clipped_frac": 0.0,
+      "step": 100
+    },
+    {
+      "greedy_acc": 0.7,
+      "correct": 140,
+      "total": 200,
+      "boxed_rate": 1.0,
+      "mean_len": 242.88,
+      "clipped_frac": 0.0,
+      "step": 150
+    }
+  ],
+  "basis_drift": [
+    {
+      "qk_top_k_subspace_overlap": 0.9967935660472433,
+      "vo_top_k_subspace_overlap": 0.9869299648331322,
+      "frozen_P0_mean_abs_log_rho": 0.15050293505191803,
+      "fresh_Pt_mean_abs_log_rho": 0.11832146346569061,
+      "frozen_P0_clip_0.2": 0.1774655133485794,
+      "fresh_Pt_clip_0.2": 0.1651855707168579,
+      "frozen_P0_k3_kl": 0.059360917657613754,
+      "fresh_Pt_k3_kl": 0.03888494148850441,
+      "elapsed_sec": 50.418118476867676,
+      "step": 50
+    },
+    {
+      "qk_top_k_subspace_overlap": 0.9955930482186818,
+      "vo_top_k_subspace_overlap": 0.9859780785497891,
+      "frozen_P0_mean_abs_log_rho": 0.12095032632350922,
+      "fresh_Pt_mean_abs_log_rho": 0.11961391568183899,
+      "frozen_P0_clip_0.2": 0.16096635162830353,
+      "fresh_Pt_clip_0.2": 0.1529662162065506,
+      "frozen_P0_k3_kl": 0.0551641620695591,
+      "fresh_Pt_k3_kl": 0.04263665899634361,
+      "elapsed_sec": 50.4678897857666,
+      "step": 100
+    },
+    {
+      "qk_top_k_subspace_overlap": 0.995548976903609,
+      "vo_top_k_subspace_overlap": 0.9859205416095759,
+      "frozen_P0_mean_abs_log_rho": 0.1229497566819191,
+      "fresh_Pt_mean_abs_log_rho": 0.11069203913211823,
+      "frozen_P0_clip_0.2": 0.15880191326141357,
+      "fresh_Pt_clip_0.2": 0.15159645676612854,
+      "frozen_P0_k3_kl": 0.042617540806531906,
+      "fresh_Pt_k3_kl": 0.0368402935564518,
+      "elapsed_sec": 52.129589319229126,
+      "step": 150
+    }
+  ],
+  "total_elapsed_sec": 8556.847450017929
+}

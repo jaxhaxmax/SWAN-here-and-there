@@ -1,0 +1,41 @@
+{
+  "evals": [
+    {
+      "greedy_acc": 0.63,
+      "correct": 126,
+      "total": 200,
+      "boxed_rate": 0.875,
+      "mean_len": 299.305,
+      "clipped_frac": 0.05,
+      "step": 0
+    },
+    {
+      "greedy_acc": 0.705,
+      "correct": 141,
+      "total": 200,
+      "boxed_rate": 0.96,
+      "mean_len": 305.83,
+      "clipped_frac": 0.045,
+      "step": 50
+    },
+    {
+      "greedy_acc": 0.74,
+      "correct": 148,
+      "total": 200,
+      "boxed_rate": 0.985,
+      "mean_len": 291.41,
+      "clipped_frac": 0.015,
+      "step": 100
+    },
+    {
+      "greedy_acc": 0.745,
+      "correct": 149,
+      "total": 200,
+      "boxed_rate": 0.98,
+      "mean_len": 289.83,
+      "clipped_frac": 0.02,
+      "step": 150
+    }
+  ],
+  "basis_drift": []
+}
