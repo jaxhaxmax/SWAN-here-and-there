@@ -12,6 +12,21 @@ Because SWAN prunes **coordinates within tokens** rather than evicting whole tok
 2. Can lightweight **IcePop-TIS** (`w_t = rho_t * 1[0.5 <= rho_t <= 2.0]`, detached, using behavior logprobs saved for free during rollout) stabilize GRPO with zero extra forward passes?
 3. Do LoRA updates during RLVR cause the frozen offline SVD basis $P_0$ to drift?
 
+## glossary (metrics & terms used below)
+
+- **`keep_r` / `k / d_h`:** fraction of coordinates kept per old token after rotating into SWAN's SVD basis (e.g. `0.375` = keep top `48/128` largest-magnitude entries, zero out the rest).
+- **`b` (dense buffer):** number of most recent tokens kept completely unpruned (`b = 64`).
+- **`16b / 8b mem`:** actual per-token KV-cache memory relative to uncompressed fp16, including sparse index overhead (`0.57` = `43%` saved; `0.38` = `62%` saved). Savings kick in below `keep_r ≈ 0.66` at 16-bit.
+- **`ρ_t` ("rho") & `log ρ`:** token-level importance ratio $\pi_{\text{dense}}(y_t) / \pi_{\text{SWAN}}(y_t)$ — how much the dense learner disagrees with the compressed SWAN rollout policy on token $t$ (`ρ = 1.0`, `log ρ = 0` = exact match). `p99` / `max ρ` capture the worst tail spikes.
+- **`k3 KL`:** Schulman's non-negative unbiased KL estimator $\mathbb{E}[(\rho - 1) - \log \rho]$ summarizing overall rollout-vs-learner drift (`0` = identical).
+- **`clip(±0.2)`:** `%` of tokens where `ρ_t` falls outside `[0.8, 1.2]` (the standard PPO/GRPO trust region).
+- **`Low-H` / `High-H`:** Shannon token entropy from the dense model — routine predictable tokens (`H < 0.2`) vs. uncertain reasoning-fork tokens (`H ≥ 1.0`).
+- **`avg@8` / `pass@8` / `greedy`:** `avg@8` = average correctness across 8 sampled rollouts per prompt; `pass@8` = `%` of prompts with ≥1 correct out of 8; `greedy` = deterministic (`T = 0`) accuracy on 200 held-out GSM8K test prompts.
+- **`boxed`:** `%` of completions that produced a parseable `\boxed{...}` final answer.
+- **`mean_gnorm` (`max`):** average (and peak) pre-clip gradient norm across the 150 training steps.
+- **`tis_kept`:** `%` of tokens kept inside the IcePop-TIS band `[0.5, 2.0]` (the remaining outlier tokens get masked to `0`).
+- **`QK_overlap` / `VO_overlap`:** projection overlap in `[0, 1]` between the frozen base SVD subspace $P_0$ and a freshly recomputed $P_t$ after LoRA updates (`1.0` = zero drift).
+
 ## key results
 
 ### step 1 — off-policy drift diagnostic (`Qwen2.5-1.5B-Instruct`, GSM8K, `200 × 8` rollouts)
